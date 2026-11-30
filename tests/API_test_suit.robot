@@ -59,9 +59,18 @@ Verify The Registeration of a new user with valid credintials
     Append To List    ${TOKENS}        ${Token}
 
 Verify The Registeration of a new user with missing credintials
-    [Tags]    smoke    006
+    [Tags]    full    006
     [Documentation]
     # Register a new user to the server data base
     Register New User to the Server Data base        username=${new_valid_username}     password=${new_valid_password}    expected_status=${Missing_userOrPass_E_NOK}    Missing_username_flag=True
-       
-    
+
+Verify Items with valid generated token with default length
+    [Tags]    smoke    007
+    [Documentation]
+    # login successfully and generates a token
+    ${Token}=    Login to the server     username=${Valid_username}     password=${Valid_password}    expected_status=${E_OK}
+    # Store the generated token after the successful login attempt
+    Append To List    ${TOKENS}        ${Token}
+    ${Received_Items}=    Get Items     Token=${TOKENS}[-1]     expected_status=${E_OK}
+    Log To Console     ${Received_Items}
+

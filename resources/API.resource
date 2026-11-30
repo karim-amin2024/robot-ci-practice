@@ -1,5 +1,6 @@
 *** Settings ***
 Library               RequestsLibrary
+Library               String
 *** Variables ***
 ${application_endpoint_url}         http://127.0.0.1:8000 
 ${E_OK}                             200      
@@ -55,3 +56,16 @@ Register New User to the Server Data base
     IF    ${Missing_username_flag}==False
         Should Be Equal     ${response.json()}[username]       ${username}  
     END
+
+Get Items
+    [Documentation]  This keyword is for retreiving the items from the data base until the limit input parameter value using the generated tokens when there was successful login
+    [Arguments]   ${Token}    ${limits}=${None}    ${expected_status}=200
+    ${Token}=    Strip String    ${Token}
+    ${auth}=    Evaluate    "Bearer " + str($Token)
+    ${header}=    Create Dictionary    Authorization=${auth}
+    ${params}=     Create Dictionary
+    IF     ${limits} is not None
+        Set To Dictionary    ${params}    limit=${limits}
+    END
+    ${response}=    GET    url=${application_endpoint_url}/items    headers=${header}    params=${params}    expected_status=${expected_status}
+    RETURN    ${response.json()}
