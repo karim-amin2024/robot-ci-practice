@@ -22,6 +22,7 @@ ${User_Register_E_OK}=            201
 ${Invalid_userOrPass_E_NOK}=      401
 ${Invalid_userOrPass_detail}=     Invalid credentials
 ${Missing_userOrPass_E_NOK}=      422
+${DEFAULT_ITEMS_LIST_LENGTH}=     ${10}
 *** Test Cases ***
 Verify the Server Health while running
     [Tags]    smoke    001    
@@ -64,13 +65,17 @@ Verify The Registeration of a new user with missing credintials
     # Register a new user to the server data base
     Register New User to the Server Data base        username=${new_valid_username}     password=${new_valid_password}    expected_status=${Missing_userOrPass_E_NOK}    Missing_username_flag=True
 
-Verify Items with valid generated token with default length
+Verify Items with all Valid generated token with default length
     [Tags]    smoke    007
     [Documentation]
     # login successfully and generates a token
     ${Token}=    Login to the server     username=${Valid_username}     password=${Valid_password}    expected_status=${E_OK}
     # Store the generated token after the successful login attempt
     Append To List    ${TOKENS}        ${Token}
-    ${Received_Items}=    Get Items     Token=${TOKENS}[-1]     expected_status=${E_OK}
-    Log To Console     ${Received_Items}
+    FOR    ${token}    IN    @{TOKENS}
+        ${Received_Items}=    Get Items     Token=${token}    expected_status=${E_OK}
+    END
+    # Verify that the default list length would be 10
+    ${Items_length}=    Get Length    ${Received_Items}
+    Should Be Equal     ${Items_length}    ${DEFAULT_ITEMS_LIST_LENGTH}    
 
