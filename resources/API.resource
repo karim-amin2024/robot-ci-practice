@@ -1,10 +1,23 @@
 *** Settings ***
 Library               RequestsLibrary
 Library               String
+Library               ./CustomLib/AuthLib.py
 *** Variables ***
 ${application_endpoint_url}         http://127.0.0.1:8000 
 ${E_OK}                             200      
 *** Keywords ***
+Create New unique User Name
+    [Documentation]     Creates a new unique user name to avoid collision in the DataBase
+    [Arguments]         ${Prefix}=Bot
+    ${New_User_Name}=    Generate Test User    prefix=${Prefix}
+    RETURN        ${New_User_Name}
+
+Create New unique Password
+    [Documentation]     Creates a new unique password
+    [Arguments]         ${Length}=${10}
+    ${New_Generated_Password}=    Generate Test Password    length=${Length}
+    RETURN        ${New_Generated_Password}
+
 Connect to the Server endpoint
     Create Session  url= ${application_endpoint_url}  alias= "Testing session"
 
