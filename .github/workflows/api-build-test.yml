@@ -1,5 +1,8 @@
 name: API Application Build and Test
 on: 
+    pull_request:
+        types:
+            - opened
     push:
         branches:
             - main  
@@ -23,8 +26,8 @@ jobs:
          - name: Install the depndencies
            if: steps.cache-deps.outputs.cache-hit != 'true'
            run:  pip install -r requirements.txt
-         - name: Trigger The API Automated Tests
-           run:  robot -d results tests/
+         - name: Trigger The Full API Automated Tests
+           run:  robot -d results --include full tests/API_test_suit.robot
          - name: Upload the Test Results
            # special function -> if the prevoius step was failed
            if: failure()

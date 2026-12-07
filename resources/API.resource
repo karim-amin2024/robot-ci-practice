@@ -23,8 +23,8 @@ Connect to the Server endpoint
 
 Check the Server Health
     [Documentation]     Checks the Server Health
-    [Arguments]         ${expected_status}
-    ${response}=  Get         url=${application_endpoint_url}/health        expected_status=${expected_status}
+    [Arguments]         ${expected_status}    ${Timeout}=10
+    ${response}=  Get         url=${application_endpoint_url}/health        expected_status=${expected_status}    timeout=${Timeout}
     Should Be Equal           ${response.json()}[status]    ok
 
 Login to the server
