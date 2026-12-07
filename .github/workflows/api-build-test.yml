@@ -13,3 +13,8 @@ jobs:
            run:  pip install -r requirements.txt
          - name: Trigger The API Automated Tests
            run:  robot -d results tests/
+         - name: Upload the Test Results
+           uses: actions/upload-artifact@v7
+           with:
+            name: api_test_results
+            path: results
