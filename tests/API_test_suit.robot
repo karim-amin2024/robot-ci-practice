@@ -24,7 +24,7 @@ ${LIMIT_BASE}=                    ${19}
 ${MAX_ITEMS_LENGHT}=              ${20}
 *** Test Cases ***
 Verify the Server Health while running
-    [Tags]    full    smoke    001    
+    [Tags]    full    smoke    001    Health_Check
     [Documentation]    
     Connect to the Server endpoint
     Check the Server Health    expected_status=${E_OK}
