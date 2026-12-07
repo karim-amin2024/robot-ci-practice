@@ -14,6 +14,8 @@ jobs:
          - name: Trigger The API Automated Tests
            run:  robot -d results tests/
          - name: Upload the Test Results
+           # special function -> if the prevoius step was failed
+           if: failure()
            uses: actions/upload-artifact@v7
            with:
             name: api_test_results
