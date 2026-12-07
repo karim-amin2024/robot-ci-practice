@@ -12,4 +12,4 @@ jobs:
          - name: Install the depndencies
            run:  pip install -r requirements.txt
          - name: Trigger The API Automated Tests
-           run: echo "The tests are running !"
+           run:  robot -d results tests/
