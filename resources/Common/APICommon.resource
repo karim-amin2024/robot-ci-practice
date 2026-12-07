@@ -11,4 +11,9 @@ Start the API Server for hosting the app
 
 Stop the API Server that hosts the app
     ${pid}=    Get Process Id    ${SERVER_HANDLE}
-    Run Process    taskkill    /F    /T    /PID    ${pid}
+    ${is_windows}=    Evaluate    sys.platform.startswith('win')    modules=sys
+    IF    ${is_windows}
+        Run Process    taskkill    /F    /T    /PID    ${pid}
+    ELSE
+        Run Process    kill    -9    ${pid}
+    END
