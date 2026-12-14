@@ -57,8 +57,6 @@ jobs:
            run: robot --include start_server tests/API_Robustness_Test.robot
          - name: Trigger The Robustness API Automated Tests
            run:  robot -d results --include Robustness_health_test tests/API_Robustness_Test.robot
-         - name: Stop running the Hosting server
-           run: robot --include stop_server tests/API_Robustness_Test.robot
          - name: Upload the Test Results
            # special function -> if the prevoius step was failed
            if: failure()
