@@ -7,7 +7,7 @@ on:
         branches:
             - main  
 jobs: 
-    Run-API-Tests:
+    Run-API-Full-Tests:
         runs-on: ${{matrix.os}}
         strategy:
             matrix:
@@ -27,6 +27,38 @@ jobs:
            run:  pip install -r requirements.txt
          - name: Trigger The Full API Automated Tests
            run:  robot -d results --include full tests/API_test_suit.robot
+         - name: Upload the Test Results
+           # special function -> if the prevoius step was failed
+           if: failure()
+           uses: actions/upload-artifact@v7
+           with:
+            name: api_test_results
+            path: results
+    Run-API-Robustness-test:
+      needs: Run-API-Full-Tests
+      runs-on: ${{matrix.os}}
+      strategy:
+        matrix:
+          os: ['ubuntu-latest', 'windows-latest']
+          python-version: ['3.12']
+      steps:
+         - name: Checkout the repo
+           uses: actions/checkout@v7
+         - name: Cache Python Packages Dependencies
+           id:   cache-deps
+           uses: actions/cache@v5
+           with:
+            path: ~/.cache/pip
+            # once the requirement.txt file is changed a new cache would be created 
+            key: ${{runner.os}}-pip-${{hashFiles('requirements.txt')}}
+         - name: Install the depndencies
+           run:  pip install -r requirements.txt
+         - name: Start the API hosting server
+           run: robot --include start_server tests/API_Robustness_Test.robot
+         - name: Trigger The Robustness API Automated Tests
+           run:  robot -d results --include Robustness_health_test tests/API_Robustness_Test.robot
+         - name: Stop running the Hosting server
+           run: robot --include stop_server tests/API_Robustness_Test.robot
          - name: Upload the Test Results
            # special function -> if the prevoius step was failed
            if: failure()
