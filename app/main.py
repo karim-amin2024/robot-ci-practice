@@ -4,8 +4,8 @@ from pydantic import BaseModel
 
 # create the backend application to handle the api requests 
 app = FastAPI()
-# data set includes the user credential data
-USERS = {}
+
+USERS = {"alice": "secret"}
 # stores the issued login tokens
 TOKENS: set[str] = set()
 ITEMS = [{"id": i, "name": f"item-{i}"} for i in range(1, 21)]
