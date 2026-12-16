@@ -19,7 +19,7 @@ class Credentials(BaseModel):
 
 @app.get("/health")
 def health():
-    pass
+    return {"status": "ok"}
 
 
 @app.post("/register", status_code=201)
