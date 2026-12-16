@@ -1,9 +1,8 @@
 name: API Application Build and Test
 on: 
     pull_request:
-        types:
-            - edited
-            - opened
+        branches: [main]
+        types: [opened, reopened, synchronize]
     push:
         branches:
             - main  
