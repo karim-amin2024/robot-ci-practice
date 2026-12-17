@@ -14,11 +14,15 @@ jobs:
                 os: ['ubuntu-latest', 'windows-latest']
                 python-version: ['3.12']
         steps:
+         - name: Checkout the repo
+           uses: actions/checkout@v7
          - name: Checkout repo and cache deps
            id: Cache-deps_id
-           uses: /.github/workflows/install-deps.yml
+           uses: ./.github/actions/install-deps
            with:
             deps-file-path: requirements.txt
+         - name: Log the cache hit status
+           run: echo ${{steps.Cache-deps_id.outputs.cache-used}}
          - name: Trigger The Full API Automated Tests
            run:  robot -d results --include full tests/API_test_suit.robot
          - name: Upload the Test Results
@@ -38,15 +42,11 @@ jobs:
       steps:
          - name: Checkout the repo
            uses: actions/checkout@v7
-         - name: Cache Python Packages Dependencies
-           id:   cache-deps
-           uses: actions/cache@v5
+         - name: Checkout repo and cache deps
+           id: Cache-deps_id
+           uses: ./.github/actions/install-deps
            with:
-            path: ~/.cache/pip
-            # once the requirement.txt file is changed a new cache would be created 
-            key: ${{runner.os}}-pip-${{hashFiles('requirements.txt')}}
-         - name: Install the depndencies
-           run:  pip install -r requirements.txt
+            deps-file-path: requirements.txt
          - name: Start the API hosting server
            run: robot --include start_server tests/API_Robustness_Test.robot
          - name: Trigger The Robustness API Automated Tests
