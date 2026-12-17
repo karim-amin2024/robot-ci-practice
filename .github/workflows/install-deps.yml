@@ -1,0 +1,29 @@
+name: Install API Deps
+description: This workflow would be used to install and cache the API application dependecies for testing env
+on: 
+    workflow_call:
+        inputs:
+            deps-file-path:
+                description: icludes the requirmenets.txt file path to know the dep. modules to be installed 
+                type: string
+                default: requirements.txt
+        outputs:
+            cache-used:
+                description: retruns True if the deps cache was used and False if the deps were downloaded
+                value: steps.cache-deps.outputs.cache-hit
+
+jobs:
+    Install-Api-Deps:
+        runs-on: ${{matrix.os}}
+        steps:
+        - name: Checkout the repo
+          uses: actions/checkout@v7
+        - name: Cache Python Packages Dependencies
+          id:   cache-deps
+          uses: actions/cache@v5
+          with:
+           path: ~/.cache/pip
+            # once the requirement.txt file is changed a new cache would be created 
+           key: ${{runner.os}}-pip-${{hashFiles(inputs.deps-file-path)}}
+        - name: Install the depndencies
+          run:  pip install -r inputs.deps-file-path
