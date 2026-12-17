@@ -23,6 +23,7 @@ jobs:
             deps-file-path: requirements.txt
          - name: Log the cache hit status
            run: echo ${{steps.Cache-deps_id.outputs.cache-used}}
+           shell: bash
          - name: Trigger The Full API Automated Tests
            run:  robot -d results --include full tests/API_test_suit.robot
          - name: Upload the Test Results
